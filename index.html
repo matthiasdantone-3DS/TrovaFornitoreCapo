@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trova Fornitore Capo</title>
+  <meta name="description" content="Scopri chi produce davvero un capo e trova il fornitore originale o un'alternativa piu' economica con lo stesso stile." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>Trova Fornitore Capo</h1>
+      <p class="subtitle">Inserisci un capo (nome, link o descrizione): scopri chi lo produce davvero e trova il fornitore originale o un'alternativa piu' economica con lo stesso stile.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-section" aria-labelledby="search-title">
+      <h2 id="search-title">Cerca un capo</h2>
+      <form id="search-form" class="search-form">
+        <label for="query" class="sr-only">Nome, link o descrizione del capo</label>
+        <input id="query" type="text" placeholder="Es. jeans 501, https://..., felpa con cappuccio nera..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Cerca</button>
+        <button type="button" id="clear-btn" class="btn btn-secondary">Pulisci</button>
+      </form>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label for="cat-filter">Categoria</label>
+          <select id="cat-filter">
+            <option value="">Tutte</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="style-filter">Stile</label>
+          <select id="style-filter">
+            <option value="">Tutti</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="sort-filter">Ordina per</label>
+          <select id="sort-filter">
+            <option value="relevance">Rilevanza</option>
+            <option value="price-asc">Prezzo crescente</option>
+            <option value="price-desc">Prezzo decrescente</option>
+            <option value="name">Nome A-Z</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="results-header">
+        <h2 id="results-title">Risultati</h2>
+        <span id="results-count" class="results-count"></span>
+      </div>
+      <div id="results" class="results-grid"></div>
+      <p id="empty-state" class="empty-state" hidden>Nessun capo trovato. Prova con un altro nome, link o descrizione.</p>
+    </section>
+
+    <section class="favorites-section" aria-labelledby="fav-title">
+      <div class="results-header">
+        <h2 id="fav-title">I tuoi preferiti</h2>
+        <button id="clear-favs" class="btn btn-secondary btn-small">Svuota</button>
+      </div>
+      <div id="favorites" class="results-grid"></div>
+      <p id="fav-empty" class="empty-state">Nessun preferito salvato.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>I prezzi, i materiali e le provenienze sono indicativi e possono variare. Verifica sempre l'etichetta del capo e il sito del produttore.</p>
+      <p>Nessuna chiave o segreto e' presente nel codice del browser. I preferiti sono salvati solo sul tuo dispositivo.</p>
+    </div>
+  </footer>
+
+  <!-- Modal dettaglio -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close aria-label="Chiudi">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
